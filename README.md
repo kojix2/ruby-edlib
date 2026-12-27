@@ -58,6 +58,9 @@ a.align("AACG", "TCAACCTG", nice: true)
 
 https://kojix2.github.io/ruby-edlib/
 
+The gem bundles Edlib from upstream revision `0ddc23e`, which includes changes
+made after the latest stable tag, v1.2.7.
+
 ## Development
 
 Pull requests welcome!
@@ -76,7 +79,7 @@ Use latest edlib
 git clone https://github.com/kojix2/ruby-edlib
 cd ruby-edlib
 bundle install
-bundle exec rake edlib:update # Download latest edlib.h and edlib.cpp
+bundle exec rake edlib:update # Download the recorded upstream sources
 bundle exec rake compile
 bundle exec rake test
 ```

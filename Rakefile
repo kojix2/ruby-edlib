@@ -3,10 +3,10 @@
 require 'bundler/gem_tasks'
 
 namespace :edlib do
-  desc 'Download latest edlib.h and edlib.cpp'
+  desc 'Update the bundled Edlib sources from the recorded upstream revision'
   task :update do
     require 'open-uri'
-    base_url = 'https://raw.githubusercontent.com/Martinsos/edlib/master/'
+    base_url = 'https://raw.githubusercontent.com/Martinsos/edlib/0ddc23ea06abd95ab6227442acb4c27bd7607b68/'
     urls = [
       "#{base_url}edlib/include/edlib.h",
       "#{base_url}edlib/src/edlib.cpp",

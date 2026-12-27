@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative 'edlib/edlibext'
+require 'edlib/edlibext'
 
 module Edlib
   class Aligner

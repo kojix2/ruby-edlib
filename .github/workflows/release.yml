@@ -1,0 +1,38 @@
+name: Release gem
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@main
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@master
+        with:
+          ruby-version: ruby
+
+      - name: Build and verify gem
+        run: |
+          gem build edlib.gemspec --output "$RUNNER_TEMP/release.gem"
+          ruby -rrubygems/package -e '
+            spec = Gem::Package.new(ARGV.fetch(0)).spec
+            abort "Tag does not match gem version" unless ENV.fetch("GITHUB_REF_NAME") == "v#{spec.version}"
+          ' "$RUNNER_TEMP/release.gem"
+          gem install --no-document "$RUNNER_TEMP/release.gem"
+          ruby -redlib <<'RUBY'
+            result = Edlib::Aligner.new.align("ACGT", "ACGA")
+            abort "Unexpected edit distance" unless result.fetch(:edit_distance) == 1
+          RUBY
+
+      - uses: rubygems/configure-rubygems-credentials@main
+
+      - name: Publish to RubyGems
+        run: gem push --host https://rubygems.org "$RUNNER_TEMP/release.gem"
